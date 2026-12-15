@@ -1,13 +1,12 @@
 import datetime
+import itertools 
 
 expenses = []
+id = itertools.count(1)
 
-
-def add_expense(description, amount, id=0):
-  id += 1
-  
+def add_expense(description, amount):
   expense = {
-    "Id": id,
+    "Id": next(id),
     "Date": datetime.datetime.now().strftime("%Y-%m-%d"),
     "Description": description,
     "Amount": amount
