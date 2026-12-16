@@ -1,14 +1,1 @@
-[
-    {
-        "Id": 1,
-        "Date": "2026-12-16",
-        "Description": "Dinner",
-        "Amount": 50
-    },
-    {
-        "Id": 2,
-        "Date": "2026-12-16",
-        "Description": "Lunch",
-        "Amount": 20
-    }
-]
+[{"Id": 2, "Date": "2026-12-16", "Description": "Lunch", "Amount": 20}]

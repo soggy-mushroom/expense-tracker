@@ -24,6 +24,14 @@ def add_expense(description, amount):
   
   print('Expense added successfully (ID: {})'.format(expense_id))
 
+def delete_expense(id):
+  for expense in expenses:
+    if expense['Id'] == id:
+      expenses.remove(expense)
+  
+  save_expenses()
+  print('Expense deleted successfully')
   
 add_expense("Dinner", 50)
 add_expense("Lunch", 20)
+delete_expense(1)
