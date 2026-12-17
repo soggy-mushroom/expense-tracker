@@ -42,6 +42,15 @@ def delete_expense(id):
   save_expenses(expenses)
   print('Expense deleted successfully')
   
-add_expense("Dinner", 50)
-add_expense("Lunch", 20)
-delete_expense(2)
+def summarise_expenses():
+  expenses = load_expenses()
+  money_spent = []
+  
+  for expense in expenses:
+    money_spent.append(expense['Amount'])
+    
+  total_expenses = sum(money_spent)
+  print('Total expenses: £{}'.format(total_expenses))
+  
+
+summarise_expenses()
