@@ -43,13 +43,20 @@ def delete_expense(id):
   save_expenses(expenses)
   print('Expense deleted successfully')
   
-def summarise_expenses():
+def summarise_expenses(month=None):
   expenses = load_expenses()
   money_spent = []
   
   for expense in expenses:
-    money_spent.append(expense['Amount'])
-    
+    if month is None:
+      money_spent.append(expense['Amount'])
+    else:
+      if month == expense['Month']:
+        money_spent.append(expense['Amount'])
+        
   total_expenses = sum(money_spent)
   print('Total expenses: £{}'.format(total_expenses))
   
+
+summarise_expenses()
+summarise_expenses(11)
