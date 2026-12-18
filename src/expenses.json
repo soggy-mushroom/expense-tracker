@@ -3,21 +3,18 @@
         "Id": 1,
         "Date": "2026-12-17",
         "Description": "Lunch",
-        "Amount": 20,
-        "Month": 12
+        "Amount": 20
     },
     {
         "Id": 2,
         "Date": "2026-12-17",
         "Description": "Date",
-        "Amount": 50,
-        "Month": 12
+        "Amount": 50
     },
     {
         "Id": 3,
-        "Date": "2026-12-17",
+        "Date": "2026-11-17",
         "Description": "Coffee",
-        "Amount": 10,
-        "Month": 11
+        "Amount": 10
     }
 ]

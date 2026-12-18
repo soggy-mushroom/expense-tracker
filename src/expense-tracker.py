@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime
 import itertools 
 import json
 import os
@@ -24,8 +24,7 @@ def add_expense(description, amount):
     'Id': expense_id,
     'Date': date.today(),
     'Description': description,
-    'Amount': amount,
-    'Month': date.today().month
+    'Amount': amount
   }
   
   expenses.append(expense)
@@ -51,12 +50,8 @@ def summarise_expenses(month=None):
     if month is None:
       money_spent.append(expense['Amount'])
     else:
-      if month == expense['Month']:
+      if month == datetime.fromisoformat(expense['Date']).month:
         money_spent.append(expense['Amount'])
         
   total_expenses = sum(money_spent)
   print('Total expenses: £{}'.format(total_expenses))
-  
-
-summarise_expenses()
-summarise_expenses(11)
