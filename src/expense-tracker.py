@@ -1,4 +1,5 @@
 from datetime import date, datetime
+import pandas as pd
 import itertools 
 import json
 import os
@@ -21,7 +22,7 @@ def add_expense(description, amount):
   expense_id = next(id)
   
   expense = {
-    'Id': expense_id,
+    'ID': expense_id,
     'Date': date.today(),
     'Description': description,
     'Amount': amount
@@ -36,7 +37,7 @@ def delete_expense(id):
   expenses = load_expenses()
   
   for expense in expenses:
-    if expense['Id'] == id:
+    if expense['ID'] == id:
       expenses.remove(expense)
   
   save_expenses(expenses)
@@ -55,3 +56,12 @@ def summarise_expenses(month=None):
         
   total_expenses = sum(money_spent)
   print('Total expenses: £{}'.format(total_expenses))
+  
+def list_expenses():
+  expenses = load_expenses()
+  
+  df = pd.DataFrame(expenses)
+  
+  print(df.to_string(index=False))
+
+list_expenses()
